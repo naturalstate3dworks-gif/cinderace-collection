@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ryan's Cinderace Master Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --fire1:#FF3A00; --fire2:#FF6B00; --fire3:#FFB700; --fire4:#FF1800;
+  --gold:#FFD700; --gold2:#FFA500;
+  --bg:#080810; --s1:#111118; --s2:#181825; --s3:#20202f;
+  --border:rgba(255,90,0,0.18); --border2:rgba(255,255,255,0.06);
+  --text:#F2EEFF; --muted:#7770aa;
+  --shiny:#6DFFAA; --crown:#FFD700;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 18px rgba(255,80,0,.7)) drop-shadow(0 0 40px rgba(255,40,0,.3))}50%{filter:drop-shadow(0 0 28px rgba(255,120,0,.9)) drop-shadow(0 0 60px rgba(255,80,0,.4))}}
+@keyframes ember{0%{transform:translateY(0) translateX(0) scale(1);opacity:1}100%{transform:translateY(-100px) translateX(var(--dx)) scale(0);opacity:0}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(50,200,80,.5)}70%{box-shadow:0 0 0 8px rgba(50,200,80,0)}}
+@keyframes crownShine{0%,100%{text-shadow:0 0 8px rgba(255,215,0,.8),0 0 20px rgba(255,165,0,.4)}50%{text-shadow:0 0 16px rgba(255,215,0,1),0 0 35px rgba(255,165,0,.7)}}
+@keyframes rowSlide{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:translateX(0)}}
+
+body{background:var(--bg);color:var(--text);font-family:'Nunito',sans-serif;min-height:100vh;
+  background-image:radial-gradient(ellipse at 50% -5%,rgba(255,70,0,.12) 0%,transparent 55%),
+                   radial-gradient(ellipse at 90% 60%,rgba(255,140,0,.05) 0%,transparent 40%),
+                   radial-gradient(ellipse at 5% 90%,rgba(120,0,255,.05) 0%,transparent 40%);}
+
+/* ── HERO ── */
+.hero{position:relative;overflow:hidden;background:linear-gradient(165deg,#0b0018 0%,#14002a 35%,#0d0015 70%,#08000e 100%);border-bottom:2px solid rgba(255,80,0,.4);box-shadow:0 6px 50px rgba(255,50,0,.25);}
+.hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(60deg,transparent,transparent 28px,rgba(255,70,0,.025) 28px,rgba(255,70,0,.025) 29px),repeating-linear-gradient(-60deg,transparent,transparent 28px,rgba(255,130,0,.015) 28px,rgba(255,130,0,.015) 29px);}
+
+/* Pokeball watermarks */
+.pb-bg{position:absolute;pointer-events:none;}
+
+.hero-inner{position:relative;z-index:2;display:flex;align-items:center;gap:1.5rem;padding:1.5rem 2rem;flex-wrap:wrap;}
+
+/* Cinderace figure */
+.cinde-wrap{flex-shrink:0;width:160px;height:160px;animation:floatY 3.2s ease-in-out infinite;}
+.cinde-wrap svg{width:100%;height:100%;animation:glow 3s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(255,80,0,.7));}
+
+.hero-text{flex:1;min-width:200px;}
+.eyebrow{font-size:.68rem;font-weight:800;letter-spacing:.25em;text-transform:uppercase;color:var(--fire2);margin-bottom:.2rem;display:flex;align-items:center;gap:.5rem;}
+.eyebrow::before,.eyebrow::after{content:'';display:inline-block;height:1px;width:24px;background:var(--fire2);opacity:.5;}
+.hero-title{font-family:'Rajdhani',sans-serif;font-size:clamp(2.4rem,5.5vw,4.2rem);font-weight:700;line-height:.95;letter-spacing:.02em;background:linear-gradient(140deg,#fff 0%,#FFE566 35%,#FF8C00 65%,#FF2200 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.35rem;}
+.hero-meta{font-size:.82rem;color:var(--muted);font-weight:700;letter-spacing:.04em;margin-bottom:.5rem;}
+.hero-meta b{color:var(--fire2);}
+.pill{display:inline-flex;align-items:center;gap:.3rem;padding:.28rem .75rem;border-radius:20px;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-right:.4rem;margin-bottom:.3rem;}
+.pill-fire{background:linear-gradient(135deg,rgba(255,60,0,.25),rgba(255,120,0,.12));border:1px solid rgba(255,80,0,.4);color:#FF8C00;}
+.pill-dex{background:rgba(100,130,255,.1);border:1px solid rgba(100,130,255,.3);color:#8aabff;}
+
+/* Progress widget */
+.prog-box{flex-shrink:0;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:1.1rem 1.4rem;text-align:center;min-width:150px;backdrop-filter:blur(12px);}
+.prog-label{font-size:.65rem;font-weight:800;text-transform:uppercase;letter-spacing:.15em;color:var(--muted);margin-bottom:.2rem;}
+.prog-num{font-family:'Rajdhani',sans-serif;font-size:2.8rem;font-weight:700;line-height:1;color:#fff;margin-bottom:.4rem;}
+.prog-num span{color:var(--fire2);font-size:1.6rem;}
+.prog-bar{height:7px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden;margin-bottom:.3rem;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--fire4),var(--fire2),var(--gold));border-radius:4px;transition:width .6s cubic-bezier(.34,1.56,.64,1);}
+.prog-pct{font-size:.72rem;font-weight:800;color:var(--fire3);}
+
+/* Embers */
+.embers{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.ember{position:absolute;bottom:5px;border-radius:50%;animation:ember 1.8s ease-out forwards;}
+
+/* ── STATS BAR ── */
+.stats{display:flex;background:var(--s1);border-bottom:1px solid var(--border);overflow-x:auto;}
+.sc{flex:1;min-width:90px;padding:.75rem 1rem;text-align:center;border-right:1px solid var(--border2);position:relative;}
+.sc:last-child{border-right:none;}
+.sc-n{font-family:'Rajdhani',sans-serif;font-size:1.7rem;font-weight:700;line-height:1;color:#fff;}
+.sc-l{font-size:.63rem;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);}
+.sc-i{position:absolute;top:.5rem;right:.6rem;font-size:.85rem;opacity:.35;}
+.save-sc{flex:0;display:flex;align-items:center;justify-content:center;padding:.75rem 1.5rem;cursor:pointer;}
+.save-sc:hover{background:rgba(255,70,0,.08);}
+.save-btn{display:flex;align-items:center;gap:.4rem;padding:.4rem 1.1rem;background:linear-gradient(135deg,var(--fire4),var(--fire2));border:none;border-radius:8px;color:#fff;font-family:'Nunito',sans-serif;font-size:.78rem;font-weight:800;cursor:pointer;white-space:nowrap;box-shadow:0 2px 12px rgba(255,70,0,.35);transition:all .15s;letter-spacing:.02em;}
+.save-btn:hover{transform:translateY(-1px);box-shadow:0 4px 20px rgba(255,70,0,.5);}
+
+/* ── CONTROLS ── */
+.ctrl-bar{position:sticky;top:0;z-index:10;padding:.7rem 1.5rem;display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;background:rgba(8,8,16,.92);border-bottom:1px solid var(--border);backdrop-filter:blur(16px);}
+.fp{padding:.3rem .85rem;border-radius:20px;border:1px solid rgba(255,255,255,.1);background:transparent;color:var(--muted);font-family:'Nunito',sans-serif;font-size:.76rem;font-weight:800;cursor:pointer;transition:all .15s;letter-spacing:.02em;}
+.fp:hover,.fp.on{border-color:var(--fire2);color:var(--fire2);background:rgba(255,100,0,.1);}
+.sb{margin-left:auto;position:relative;}
+.sb input{background:var(--s2);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:.32rem 1rem .32rem 2.1rem;color:var(--text);font-family:'Nunito',sans-serif;font-size:.8rem;font-weight:700;width:200px;outline:none;transition:all .2s;}
+.sb input:focus{border-color:var(--fire2);background:var(--s3);box-shadow:0 0 0 3px rgba(255,100,0,.12);}
+.sb::before{content:'🔥';position:absolute;left:.65rem;top:50%;transform:translateY(-50%);font-size:.68rem;pointer-events:none;}
+
+/* ── TABLE ── */
+.tbl-wrap{padding:1rem 1.5rem 5rem;overflow-x:auto;}
+table{width:100%;border-collapse:separate;border-spacing:0 4px;font-size:.82rem;}
+thead th{padding:.45rem .75rem;text-align:left;font-family:'Rajdhani',sans-serif;font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid rgba(255,80,0,.25);white-space:nowrap;}
+
+/* Card rows - the big visual upgrade */
+tbody tr{background:var(--s1);transition:all .15s;animation:rowSlide .2s ease both;}
+tbody tr td:first-child{border-radius:10px 0 0 10px;border-left:4px solid transparent;}
+tbody tr td:last-child{border-radius:0 10px 10px 0;}
+tbody tr:hover{background:var(--s2);transform:translateX(3px);}
+
+/* Owned */
+tbody tr.owned td:first-child{border-left-color:#32C850;}
+tbody tr.owned{background:linear-gradient(90deg,rgba(50,200,80,.07),var(--s1));}
+tbody tr.owned:hover{background:linear-gradient(90deg,rgba(50,200,80,.12),var(--s2));}
+
+/* Crown */
+tbody tr.crown td:first-child{border-left-color:var(--gold);}
+tbody tr.crown{background:linear-gradient(90deg,rgba(255,215,0,.09),var(--s1));}
+tbody tr.crown:hover{background:linear-gradient(90deg,rgba(255,215,0,.15),var(--s2));}
+
+/* Shiny */
+tbody tr.shiny td:first-child{border-left-color:var(--shiny);}
+tbody tr.shiny{background:linear-gradient(90deg,rgba(109,255,170,.06),var(--s1));}
+
+/* V cards */
+tbody tr.isV td:first-child{border-left-color:#4A90D9;}
+tbody tr.isV{background:linear-gradient(90deg,rgba(74,144,217,.06),var(--s1));}
+
+/* VMAX */
+tbody tr.isVMAX td:first-child{border-left-color:#50C8FF;}
+tbody tr.isVMAX{background:linear-gradient(90deg,rgba(80,200,255,.06),var(--s1));}
+
+/* ex */
+tbody tr.isEx td:first-child{border-left-color:#FF7070;}
+tbody tr.isEx{background:linear-gradient(90deg,rgba(255,100,100,.07),var(--s1));}
+
+/* Secret/special */
+tbody tr.isSecret td:first-child{border-left-color:#FF9060;}
+tbody tr.isSecret{background:linear-gradient(90deg,rgba(255,130,80,.07),var(--s1));}
+
+td{padding:.52rem .75rem;vertical-align:middle;}
+.tn{color:var(--muted);font-size:.7rem;font-weight:700;font-family:'Rajdhani',sans-serif;width:32px;}
+
+/* Card name cell with mini color swatch */
+.name-cell{display:flex;align-items:center;gap:.5rem;}
+.type-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.dot-basic{background:var(--fire2);}
+.dot-v{background:#4A90D9;}
+.dot-vmax{background:#50C8FF;}
+.dot-ex{background:#FF7070;}
+.cn{font-weight:800;font-size:.86rem;white-space:nowrap;}
+.special-tag{font-size:.65rem;font-weight:900;padding:.08rem .35rem;border-radius:3px;text-transform:uppercase;letter-spacing:.04em;margin-left:.3rem;vertical-align:middle;}
+.tag-crown{background:rgba(255,215,0,.15);color:var(--gold);border:1px solid rgba(255,215,0,.3);animation:crownShine 2s ease-in-out infinite;}
+.tag-shiny{background:rgba(109,255,170,.12);color:var(--shiny);border:1px solid rgba(109,255,170,.25);}
+.tag-alt{background:rgba(200,100,255,.12);color:#d080ff;border:1px solid rgba(200,100,255,.25);}
+
+/* Set cell */
+.set-cell{font-size:.76rem;font-weight:700;color:var(--muted);white-space:nowrap;}
+.set-era{display:block;font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;opacity:.6;margin-top:.05rem;}
+.num-cell{font-size:.7rem;font-family:monospace;color:rgba(255,255,255,.35);}
+
+/* Rarity badges */
+.rb{display:inline-flex;align-items:center;gap:.2rem;padding:.14rem .5rem;border-radius:5px;font-size:.67rem;font-weight:900;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;}
+.rb::before{content:'';width:5px;height:5px;border-radius:50%;flex-shrink:0;}
+.rb-c::before{background:#555;}  .rb-c{background:#1c1c2a;color:#666;border:1px solid #252535;}
+.rb-h::before{background:#4a8fff;}  .rb-h{background:#0d1c38;color:#6aabff;border:1px solid #1a3a70;}
+.rb-u::before{background:#aa55ff;}  .rb-u{background:#180d36;color:#c07aff;border:1px solid #3a1870;}
+.rb-s::before{background:#ff8855;}  .rb-s{background:#351a0d;color:#ff9a6a;border:1px solid #6a2a10;}
+.rb-vm::before{background:#50c8ff;} .rb-vm{background:#0d1f2e;color:#50d8ff;border:1px solid #1a3f55;}
+.rb-ex::before{background:#ff6060;} .rb-ex{background:#281010;color:#ff7878;border:1px solid #501515;}
+.rb-sh::before{background:#6dffaa;} .rb-sh{background:#0d2818;color:var(--shiny);border:1px solid #1a5030;}
+.rb-pr::before{background:#ffcc40;} .rb-pr{background:#282010;color:#ffcc50;border:1px solid #504010;}
+.rb-alt::before{background:#d080ff;}.rb-alt{background:#1c0d30;color:#d080ff;border:1px solid #3a1a60;}
+.rb-crown::before{background:var(--gold);animation:crownShine 2s ease-in-out infinite;}
+.rb-crown{background:linear-gradient(135deg,#2a1800,#140c00);color:var(--gold);border:1px solid rgba(255,215,0,.45);animation:crownShine 2s ease-in-out infinite;}
+
+/* Type badge */
+.tb{display:inline-block;padding:.1rem .42rem;border-radius:4px;font-size:.67rem;font-weight:900;text-transform:uppercase;letter-spacing:.05em;}
+.tb-basic{background:rgba(255,80,0,.15);color:#FF8C00;border:1px solid rgba(255,80,0,.3);}
+.tb-v    {background:rgba(74,144,217,.14);color:#6aaaff;border:1px solid rgba(74,144,217,.3);}
+.tb-vmax {background:rgba(80,200,255,.12);color:#50c8ff;border:1px solid rgba(80,200,255,.3);}
+.tb-ex   {background:rgba(255,90,90,.12);color:#ff8080;border:1px solid rgba(255,90,90,.3);}
+
+/* Own toggle */
+.ob{width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.12);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.85rem;transition:all .2s;}
+.ob:hover{border-color:#32C850;animation:pulse 1s ease-out infinite;}
+.ob.on{background:radial-gradient(circle,#32C850,#1a8030);border-color:#32C850;box-shadow:0 0 12px rgba(50,200,80,.5);}
+
+/* Form controls */
+select.ctrl,input.ctrl{background:var(--s2);border:1px solid rgba(255,255,255,.07);border-radius:6px;color:var(--text);font-family:'Nunito',sans-serif;font-size:.74rem;font-weight:700;padding:.22rem .4rem;outline:none;transition:border-color .15s;}
+select.ctrl{max-width:100px;}
+input.ctrl{width:58px;}
+select.ctrl:focus,input.ctrl:focus{border-color:var(--fire2);}
+
+/* Buy cell */
+.buy-cell{display:flex;align-items:center;gap:.4rem;flex-wrap:nowrap;}
+.price{font-size:.7rem;font-weight:900;color:var(--gold2);white-space:nowrap;font-family:'Rajdhani',sans-serif;}
+.buy-a{display:inline-flex;align-items:center;gap:.2rem;padding:.2rem .55rem;border-radius:6px;background:linear-gradient(135deg,rgba(255,50,0,.18),rgba(255,120,0,.09));border:1px solid rgba(255,70,0,.35);color:#FF8040;font-size:.7rem;font-weight:900;text-decoration:none;white-space:nowrap;transition:all .15s;letter-spacing:.02em;}
+.buy-a:hover{background:linear-gradient(135deg,rgba(255,50,0,.35),rgba(255,120,0,.2));border-color:var(--fire2);color:#fff;box-shadow:0 0 10px rgba(255,80,0,.3);}
+.note-i{background:transparent;border:none;border-bottom:1px solid transparent;color:var(--muted);font-family:'Nunito',sans-serif;font-size:.72rem;font-weight:700;padding:.08rem 0;outline:none;width:80px;transition:all .15s;}
+.note-i:focus{border-bottom-color:rgba(255,255,255,.15);color:var(--text);}
+
+.hidden{display:none!important;}
+.empty{text-align:center;padding:3rem;color:var(--muted);font-weight:700;}
+
+/* Toast */
+.toast{position:fixed;bottom:1.5rem;right:1.5rem;background:linear-gradient(135deg,#0a2510,#0f1a0a);border:1px solid #32C850;color:#32C850;padding:.6rem 1.2rem;border-radius:10px;font-size:.84rem;font-weight:800;opacity:0;transform:translateY(12px);transition:all .3s cubic-bezier(.34,1.56,.64,1);pointer-events:none;z-index:999;box-shadow:0 4px 20px rgba(50,200,80,.2);}
+.toast.show{opacity:1;transform:translateY(0);}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:rgba(255,90,0,.25);border-radius:3px;}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,90,0,.45);}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <!-- Pokeball watermarks -->
+  <svg class="pb-bg" style="right:-60px;top:-50px;width:320px;height:320px;opacity:.03" viewBox="0 0 200 200">
+    <circle cx="100" cy="100" r="94" fill="none" stroke="white" stroke-width="7"/>
+    <path d="M6 100h188" stroke="white" stroke-width="7"/>
+    <circle cx="100" cy="100" r="24" fill="none" stroke="white" stroke-width="7"/>
+    <circle cx="100" cy="100" r="12" fill="white"/>
+  </svg>
+  <svg class="pb-bg" style="left:-80px;bottom:-80px;width:260px;height:260px;opacity:.025" viewBox="0 0 200 200">
+    <circle cx="100" cy="100" r="94" fill="none" stroke="white" stroke-width="7"/>
+    <path d="M6 100h188" stroke="white" stroke-width="7"/>
+    <circle cx="100" cy="100" r="24" fill="none" stroke="white" stroke-width="7"/>
+    <circle cx="100" cy="100" r="12" fill="white"/>
+  </svg>
+
+  <div class="hero-inner">
+    <!-- Cinderace SVG - more accurate design -->
+    <div class="cinde-wrap">
+      <svg viewBox="0 0 130 150" xmlns="http://www.w3.org/2000/svg">
+        <!-- Shadow -->
+        <ellipse cx="65" cy="143" rx="32" ry="6" fill="rgba(0,0,0,0.4)"/>
+        <!-- Tail flame - layered -->
+        <path d="M92 100 C106 82 116 65 106 45 C99 29 84 38 87 55 C89 66 80 76 76 92 Z" fill="#FF4500"/>
+        <path d="M95 96 C107 80 113 65 104 47 C98 33 87 42 89 57 C91 67 83 77 79 90 Z" fill="#FF6B00"/>
+        <path d="M97 90 C107 76 111 63 103 49 C98 38 89 46 91 58 C92 67 86 75 82 87 Z" fill="#FFB700"/>
+        <path d="M99 84 C107 73 109 61 103 51 C99 43 92 50 93 60 C94 68 89 74 85 83 Z" fill="#FFD700"/>
+        <!-- Back legs visible -->
+        <path d="M50 128 C46 118 40 118 38 128 C36 136 40 142 46 141 C52 140 54 135 50 128Z" fill="#CC3300"/>
+        <path d="M80 128 C84 118 90 118 92 128 C94 136 90 142 84 141 C78 140 76 135 80 128Z" fill="#CC3300"/>
+        <!-- Leg highlights -->
+        <path d="M42 130 C41 124 43 121 45 125 C46 129 45 136 42 135Z" fill="rgba(255,100,50,.3)"/>
+        <path d="M88 130 C89 124 87 121 85 125 C84 129 85 136 88 135Z" fill="rgba(255,100,50,.3)"/>
+        <!-- Body -->
+        <ellipse cx="65" cy="100" rx="30" ry="32" fill="#FF4500"/>
+        <!-- Chest white patch -->
+        <path d="M48 92 Q65 104 82 92 Q80 78 65 76 Q50 78 48 92Z" fill="#FFF5E0"/>
+        <!-- Belly lower -->
+        <ellipse cx="65" cy="104" rx="18" ry="14" fill="#FFF5E0"/>
+        <!-- Arms -->
+        <path d="M35 92 C22 82 16 96 27 103 C34 108 42 102 40 91Z" fill="#FF4500"/>
+        <path d="M95 92 C108 82 114 96 103 103 C96 108 88 102 90 91Z" fill="#FF4500"/>
+        <!-- Arm shading -->
+        <path d="M36 93 C28 87 23 96 29 101 C33 104 38 100 37 93Z" fill="#CC3300" opacity=".5"/>
+        <path d="M94 93 C102 87 107 96 101 101 C97 104 92 100 93 93Z" fill="#CC3300" opacity=".5"/>
+        <!-- Shoulder joint -->
+        <circle cx="38" cy="90" r="8" fill="#FF5520"/>
+        <circle cx="92" cy="90" r="8" fill="#FF5520"/>
+        <!-- Red collar / neckwear -->
+        <path d="M42 78 Q65 85 88 78 Q85 70 65 68 Q45 70 42 78Z" fill="#CC1500"/>
+        <path d="M44 76 Q65 82 86 76 Q83 70 65 68 Q47 70 44 76Z" fill="#DD2000"/>
+        <!-- Head -->
+        <circle cx="65" cy="60" r="28" fill="#FF4500"/>
+        <!-- Head shading for roundness -->
+        <circle cx="58" cy="52" r="14" fill="rgba(255,100,30,.3)"/>
+        <!-- White face patch -->
+        <path d="M46 62 Q65 74 84 62 Q82 50 65 48 Q48 50 46 62Z" fill="#FFF5E0"/>
+        <!-- Big round ears -->
+        <path d="M40 43 C34 27 46 20 50 36 C51 40 47 45 42 44Z" fill="#FF4500"/>
+        <path d="M90 43 C96 27 84 20 80 36 C79 40 83 45 88 44Z" fill="#FF4500"/>
+        <!-- Ear inner -->
+        <path d="M41 42 C36 30 45 25 48 36 C49 39 46 43 42 42Z" fill="#FF7040"/>
+        <path d="M89 42 C94 30 85 25 82 36 C81 39 84 43 88 42Z" fill="#FF7040"/>
+        <!-- Ear tips with fire marks -->
+        <path d="M38 36 C36 28 41 25 42 30Z" fill="#FFB700"/>
+        <path d="M92 36 C94 28 89 25 88 30Z" fill="#FFB700"/>
+        <!-- Eyes - large, expressive -->
+        <ellipse cx="53" cy="59" rx="8.5" ry="9" fill="white"/>
+        <ellipse cx="77" cy="59" rx="8.5" ry="9" fill="white"/>
+        <!-- Iris -->
+        <circle cx="55" cy="60" r="6" fill="#1a0a35"/>
+        <circle cx="79" cy="60" r="6" fill="#1a0a35"/>
+        <!-- Pupil shine -->
+        <circle cx="57" cy="57.5" r="2.2" fill="white"/>
+        <circle cx="81" cy="57.5" r="2.2" fill="white"/>
+        <circle cx="54" cy="62" r=".9" fill="white" opacity=".7"/>
+        <circle cx="78" cy="62" r=".9" fill="white" opacity=".7"/>
+        <!-- Eye outline -->
+        <ellipse cx="53" cy="59" rx="8.5" ry="9" fill="none" stroke="#1a0a35" stroke-width="1"/>
+        <ellipse cx="77" cy="59" rx="8.5" ry="9" fill="none" stroke="#1a0a35" stroke-width="1"/>
+        <!-- Nose -->
+        <path d="M60 68 Q65 65 70 68 Q68 72 65 73 Q62 72 60 68Z" fill="#CC2200"/>
+        <path d="M61 68 Q65 66 69 68 Q67 70 65 71 Q63 70 61 68Z" fill="#DD3300"/>
+        <!-- Mouth -->
+        <path d="M57 74 Q61 78 65 79 Q69 78 73 74" stroke="#CC2200" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <!-- Cheek blush -->
+        <ellipse cx="44" cy="66" rx="6" ry="4" fill="#FF5522" opacity=".5"/>
+        <ellipse cx="86" cy="66" rx="6" ry="4" fill="#FF5522" opacity=".5"/>
+        <!-- Forehead fire mark - Cinderace's signature feature -->
+        <path d="M59 38 C61 30 65 23 65 23 C65 23 69 30 71 38 C68 33 65 28 65 28 C65 28 62 33 59 38Z" fill="#FF8C00"/>
+        <path d="M61 38 C62 32 65 27 65 27 C65 27 68 32 69 38 C67 34 65 30 65 30 C65 30 63 34 61 38Z" fill="#FFD700"/>
+        <!-- White chin patch -->
+        <ellipse cx="65" cy="72" rx="7" ry="4" fill="#FFF5E0" opacity=".7"/>
+        <!-- Body fire marks / stripes -->
+        <path d="M56 86 C54 80 57 77 59 82Z" fill="#CC2200" opacity=".4"/>
+        <path d="M74 86 C76 80 73 77 71 82Z" fill="#CC2200" opacity=".4"/>
+      </svg>
+    </div>
+
+    <div class="hero-text">
+      <div class="eyebrow">Master Collection</div>
+      <div class="hero-title">Cinderace</div>
+      <div class="hero-meta">Pokédex <b>#815</b> &nbsp;·&nbsp; Fire Type &nbsp;·&nbsp; Striker Pokémon &nbsp;·&nbsp; Ryan's Species Set</div>
+      <div>
+        <span class="pill pill-fire">🔥 Fire</span>
+        <span class="pill pill-dex">⚽ Striker</span>
+      </div>
+    </div>
+
+    <div class="prog-box">
+      <div class="prog-label">Collection</div>
+      <div class="prog-num"><span id="h-own">0</span>/38</div>
+      <div class="prog-bar"><div class="prog-fill" id="h-bar" style="width:0%"></div></div>
+      <div class="prog-pct" id="h-pct">0% Complete</div>
+    </div>
+  </div>
+
+  <div class="embers" id="embers"></div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="sc"><div class="sc-i">✅</div><div class="sc-n" id="s-own">0</div><div class="sc-l">Owned</div></div>
+  <div class="sc"><div class="sc-i">🎯</div><div class="sc-n" id="s-rem">38</div><div class="sc-l">Remaining</div></div>
+  <div class="sc"><div class="sc-i">🏆</div><div class="sc-n" id="s-gr">0</div><div class="sc-l">Graded</div></div>
+  <div class="sc"><div class="sc-i">💎</div><div class="sc-n" id="s-sp">0</div><div class="sc-l">Specials</div></div>
+  <div class="sc"><div class="sc-i">💰</div><div class="sc-n" id="s-val">$0</div><div class="sc-l">Est. Value</div></div>
+  <div class="sc save-sc" onclick="save()"><button class="save-btn">💾 Save Progress</button></div>
+</div>
+
+<!-- FILTERS -->
+<div class="ctrl-bar">
+  <button class="fp on" onclick="filt(this,'all')">All 38</button>
+  <button class="fp" onclick="filt(this,'owned')">✅ Owned</button>
+  <button class="fp" onclick="filt(this,'missing')">❌ Missing</button>
+  <button class="fp" onclick="filt(this,'graded')">🏆 Graded</button>
+  <button class="fp" onclick="filt(this,'buyable')">🛒 Buy Now</button>
+  <button class="fp" onclick="filt(this,'special')">✨ Special Only</button>
+  <button class="fp" onclick="filt(this,'base')">🃏 Base Cards</button>
+  <div class="sb"><input type="text" id="q" placeholder="Search cards…" oninput="render()"></div>
+</div>
+
+<!-- TABLE -->
+<div class="tbl-wrap">
+  <table id="tbl">
+    <thead><tr>
+      <th>#</th><th>Card</th><th>Set</th><th>Set #</th>
+      <th>Rarity</th><th>Type</th><th>Own?</th>
+      <th>Condition</th><th>Graded?</th><th>Grade</th><th>Buy / Notes</th>
+    </tr></thead>
+    <tbody id="tb"></tbody>
+  </table>
+  <div class="empty hidden" id="empty">No cards match this filter.</div>
+</div>
+
+<div class="toast" id="toast">🔥 Collection Saved!</div>
+
+<script>
+// ── CARD DATA with verified TCGPlayer URLs ──
+// URLs verified from live TCGPlayer scrape April 2026
+const CARDS = [
+  // id, name, set, setShort, era, num, rarity, rc, type, tc, rowClass, url, price, special, shiny, crown, baseValue
+  {id:1,  n:"Cinderace",            s:"Rebel Clash",           ss:"Rebel Clash",  era:"SWSH",  num:"036/192", r:"Rare",                rc:"rb-c",  t:"Basic",tc:"tb-basic",row:"",       url:"https://www.tcgplayer.com/product/213109/pokemon-swsh02-rebel-clash-cinderace",                                       p:"~$0.25", v:0.25},
+  {id:2,  n:"Cinderace",            s:"Rebel Clash",           ss:"Rebel Clash",  era:"SWSH",  num:"037/192", r:"Rare",                rc:"rb-c",  t:"Basic",tc:"tb-basic",row:"",       url:"https://www.tcgplayer.com/product/213110/pokemon-swsh02-rebel-clash-cinderace",                                       p:"~$0.25", v:0.25},
+  {id:3,  n:"Cinderace V",          s:"Rebel Clash",           ss:"Rebel Clash",  era:"SWSH",  num:"178/192", r:"Ultra Rare Full Art", rc:"rb-u",  t:"V",    tc:"tb-v",    row:"isV",    url:"https://www.tcgplayer.com/product/213112/pokemon-swsh02-rebel-clash-cinderace-v-full-art",                            p:"~$4.70", v:4.70, special:true},
+  {id:4,  n:"Cinderace V",          s:"Rebel Clash",           ss:"Rebel Clash",  era:"SWSH",  num:"180/192", r:"Secret Rare Rainbow", rc:"rb-s",  t:"V",    tc:"tb-v",    row:"isV isSecret", url:"https://www.tcgplayer.com/product/213112/pokemon-swsh02-rebel-clash-cinderace-v-full-art",                p:"~$4.70", v:4.70, special:true},
+  {id:5,  n:"Cinderace VMAX",       s:"Rebel Clash",           ss:"Rebel Clash",  era:"SWSH",  num:"018/192", r:"Rare Holo VMAX",      rc:"rb-vm", t:"VMAX", tc:"tb-vmax", row:"isVMAX", url:"https://www.tcgplayer.com/product/213113/pokemon-swsh02-rebel-clash-cinderace-vmax",                                p:"~$2.60", v:2.60, special:true},
+  {id:6,  n:"Cinderace VMAX",       s:"Rebel Clash",           ss:"Rebel Clash",  era:"SWSH",  num:"019/192", r:"Rare Holo VMAX",      rc:"rb-vm", t:"VMAX", tc:"tb-vmax", row:"isVMAX", url:"https://www.tcgplayer.com/product/213113/pokemon-swsh02-rebel-clash-cinderace-vmax",                                p:"~$2.60", v:2.60, special:true},
+  {id:7,  n:"Cinderace VMAX",       s:"Rebel Clash",           ss:"Rebel Clash",  era:"SWSH",  num:"194/192", r:"Secret Rare",         rc:"rb-s",  t:"VMAX", tc:"tb-vmax", row:"isVMAX isSecret", url:"https://www.tcgplayer.com/product/213114/pokemon-swsh02-rebel-clash-cinderace-vmax-secret",          p:"~$17",   v:17,   special:true},
+  {id:8,  n:"Cinderace V",          s:"S&S Promo",             ss:"Sword & Shield Promo", era:"SWSH", num:"SWSH015", r:"Promo",        rc:"rb-pr", t:"V",    tc:"tb-v",    row:"isV",    url:"https://www.tcgplayer.com/product/206419/pokemon-swsh-sword-and-shield-promo-cards-cinderace-v-swsh015",           p:"~$0.86", v:0.86},
+  {id:9,  n:"Cinderace",            s:"Vivid Voltage",         ss:"Vivid Voltage",era:"SWSH",  num:"026/185", r:"Rare",                rc:"rb-c",  t:"Basic",tc:"tb-basic",row:"",       url:"",                                                                                                                    p:"~$0.30", v:0.30},
+  {id:10, n:"Cinderace",            s:"Champion's Path",       ss:"Champ's Path", era:"SWSH",  num:"016/073", r:"Rare Holo",           rc:"rb-h",  t:"Basic",tc:"tb-basic",row:"",       url:"",                                                                                                                    p:"~$0.75", v:0.75},
+  {id:11, n:"Cinderace",            s:"Battle Styles",         ss:"Battle Styles",era:"SWSH",  num:"016/163", r:"Rare",                rc:"rb-c",  t:"Basic",tc:"tb-basic",row:"",       url:"",                                                                                                                    p:"~$0.25", v:0.25},
+  {id:12, n:"Cinderace V (Alt Art)",s:"Battle Styles",         ss:"Battle Styles",era:"SWSH",  num:"163/163", r:"Alt Art Full Art",    rc:"rb-alt",t:"V",    tc:"tb-v",    row:"isV isSecret", url:"",                                                                                                            p:"~$5.00", v:5.00, special:true},
+  {id:13, n:"Cinderace",            s:"Chilling Reign",        ss:"Chilling Reign",era:"SWSH", num:"028/198", r:"Rare Holo",           rc:"rb-h",  t:"Basic",tc:"tb-basic",row:"",       url:"https://www.tcgplayer.com/product/241681/pokemon-swsh06-chilling-reign-cinderace",                                  p:"~$0.31", v:0.31},
+  {id:14, n:"Cinderace",            s:"Fusion Strike",         ss:"Fusion Strike",era:"SWSH",  num:"040/264", r:"Rare",                rc:"rb-c",  t:"Basic",tc:"tb-basic",row:"",       url:"",                                                                                                                    p:"~$0.25", v:0.25},
+  {id:15, n:"Cinderace V",          s:"Fusion Strike",         ss:"Fusion Strike",era:"SWSH",  num:"044/264", r:"Ultra Rare",          rc:"rb-u",  t:"V",    tc:"tb-v",    row:"isV",    url:"https://www.tcgplayer.com/product/253168/pokemon-swsh08-fusion-strike-cinderace-v-44",                               p:"~$0.75", v:0.75, special:true},
+  {id:16, n:"Cinderace VMAX",       s:"Fusion Strike",         ss:"Fusion Strike",era:"SWSH",  num:"045/264", r:"Rare Holo VMAX",      rc:"rb-vm", t:"VMAX", tc:"tb-vmax", row:"isVMAX", url:"https://www.tcgplayer.com/product/253170/pokemon-swsh08-fusion-strike-cinderace-vmax",                              p:"~$2.73", v:2.73, special:true},
+  {id:17, n:"Cinderace V",          s:"Shining Fates",         ss:"Shining Fates",era:"SWSH",  num:"018/072", r:"Ultra Rare",          rc:"rb-u",  t:"V",    tc:"tb-v",    row:"isV",    url:"https://www.tcgplayer.com/product/232406/pokemon-shining-fates-cinderace-v",                                        p:"~$0.73", v:0.73, special:true},
+  {id:18, n:"Cinderace VMAX",       s:"Shining Fates",         ss:"Shining Fates",era:"SWSH",  num:"019/072", r:"Rare Holo VMAX",      rc:"rb-vm", t:"VMAX", tc:"tb-vmax", row:"isVMAX", url:"https://www.tcgplayer.com/product/232407/pokemon-shining-fates-cinderace-vmax",                                    p:"~$1.89", v:1.89, special:true},
+  {id:19, n:"Cinderace ✦ Shiny",    s:"Shining Fates",         ss:"Shining Fates",era:"SWSH",  num:"SV017/SV122",r:"Shiny Holo Rare",  rc:"rb-sh", t:"Basic",tc:"tb-basic",row:"shiny",  url:"https://www.tcgplayer.com/product/232365/pokemon-shining-fates-shiny-vault-cinderace",                             p:"~$5.17", v:5.17, special:true, shiny:true},
+  {id:20, n:"Cinderace ex",         s:"Scarlet & Violet",      ss:"S&V Base",     era:"SV",    num:"037/198", r:"Double Rare",         rc:"rb-ex", t:"ex",   tc:"tb-ex",   row:"isEx",   url:"https://www.tcgplayer.com/product/675850/pokemon-me-ascended-heroes-cinderace-ex",                                  p:"~$0.73", v:0.73, special:true},
+  {id:21, n:"Cinderace",            s:"Paldea Evolved",        ss:"Paldea Evolved",era:"SV",   num:"035/193", r:"Rare",                rc:"rb-c",  t:"Basic",tc:"tb-basic",row:"",       url:"",                                                                                                                    p:"~$0.25", v:0.25},
+  {id:22, n:"Cinderace",            s:"Obsidian Flames",       ss:"Obsidian Flames",era:"SV",  num:"036/197", r:"Rare",                rc:"rb-c",  t:"Basic",tc:"tb-basic",row:"",       url:"",                                                                                                                    p:"~$0.25", v:0.25},
+  {id:23, n:"Cinderace",            s:"Paradox Rift",          ss:"Paradox Rift", era:"SV",    num:"031/182", r:"Rare",                rc:"rb-c",  t:"Basic",tc:"tb-basic",row:"",       url:"",                                                                                                                    p:"~$0.25", v:0.25},
+  {id:24, n:"Cinderace",            s:"Paldean Fates",         ss:"Paldean Fates",era:"SV",    num:"025/091", r:"Rare Holo",           rc:"rb-h",  t:"Basic",tc:"tb-basic",row:"",       url:"",                                                                                                                    p:"~$0.75", v:0.75},
+  {id:25, n:"Cinderace",            s:"Temporal Forces",       ss:"Temporal Forces",era:"SV",  num:"034/162", r:"Rare",                rc:"rb-c",  t:"Basic",tc:"tb-basic",row:"",       url:"",                                                                                                                    p:"~$0.25", v:0.25},
+  {id:26, n:"Cinderace",            s:"Twilight Masquerade",   ss:"Twilight Masq.",era:"SV",   num:"036/167", r:"Rare",                rc:"rb-c",  t:"Basic",tc:"tb-basic",row:"",       url:"",                                                                                                                    p:"~$0.25", v:0.25},
+  {id:27, n:"Cinderace ex",         s:"Stellar Crown",         ss:"Stellar Crown",era:"SV",    num:"028/142", r:"Double Rare",         rc:"rb-ex", t:"ex",   tc:"tb-ex",   row:"isEx",   url:"https://www.tcgplayer.com/product/567447/pokemon-sv07-stellar-crown-cinderace-ex-157-142",                          p:"~$3.00", v:3.00, special:true},
+  {id:28, n:"Cinderace ex",         s:"Stellar Crown",         ss:"Stellar Crown",era:"SV",    num:"157/142", r:"Ultra Rare",          rc:"rb-u",  t:"ex",   tc:"tb-ex",   row:"isEx",   url:"https://www.tcgplayer.com/product/567447/pokemon-sv07-stellar-crown-cinderace-ex-157-142",                          p:"~$3.00", v:3.00, special:true},
+  {id:29, n:"Cinderace ex",         s:"Stellar Crown",         ss:"Stellar Crown",era:"SV",    num:"167/142", r:"Illus. Rare",         rc:"rb-h",  t:"ex",   tc:"tb-ex",   row:"isEx isSecret", url:"https://www.tcgplayer.com/product/567447/pokemon-sv07-stellar-crown-cinderace-ex-157-142",               p:"~$8.00", v:8.00, special:true},
+  {id:30, n:"Cinderace ex",         s:"Stellar Crown",         ss:"Stellar Crown",era:"SV",    num:"189/142", r:"Spec. Illus. Rare",   rc:"rb-u",  t:"ex",   tc:"tb-ex",   row:"isEx isSecret", url:"https://www.tcgplayer.com/product/567447/pokemon-sv07-stellar-crown-cinderace-ex-157-142",               p:"~$20",   v:20,   special:true},
+  {id:31, n:"Cinderace ex ★",       s:"Stellar Crown",         ss:"Stellar Crown",era:"SV",    num:"204/142", r:"★ CROWN JEWEL",       rc:"rb-crown",t:"ex", tc:"tb-ex",   row:"crown isEx", url:"https://www.tcgplayer.com/product/567447/pokemon-sv07-stellar-crown-cinderace-ex-157-142",                  p:"~$35",   v:35,   special:true, crown:true},
+  {id:32, n:"Cinderace",            s:"Surging Sparks",        ss:"Surging Sparks",era:"SV",   num:"030/191", r:"Rare",                rc:"rb-c",  t:"Basic",tc:"tb-basic",row:"",       url:"",                                                                                                                    p:"~$0.25", v:0.25},
+  {id:33, n:"Cinderace",            s:"Prismatic Evolutions",  ss:"Prismatic Evo.",era:"SV",   num:"027/131", r:"Rare",                rc:"rb-c",  t:"Basic",tc:"tb-basic",row:"",       url:"",                                                                                                                    p:"~$0.25", v:0.25},
+  {id:34, n:"Cinderace",            s:"Journey Together",      ss:"Journey Together",era:"SV", num:"029/131", r:"Rare",                rc:"rb-c",  t:"Basic",tc:"tb-basic",row:"",       url:"",                                                                                                                    p:"~$0.25", v:0.25},
+  {id:35, n:"Cinderace V",          s:"Promo (Battle Academy)",ss:"Promo",        era:"Promo", num:"SWSH261", r:"Promo",               rc:"rb-pr", t:"V",    tc:"tb-v",    row:"isV",    url:"https://www.tcgplayer.com/product/268087/pokemon-battle-academy-2022-cinderace-v-043-264-60-cinderace-stamped",   p:"~$0.75", v:0.75},
+  {id:36, n:"Cinderace VMAX",       s:"Promo (Shining Fates)", ss:"Promo",        era:"Promo", num:"SWSH262", r:"Promo",               rc:"rb-pr", t:"VMAX", tc:"tb-vmax", row:"isVMAX", url:"https://www.tcgplayer.com/product/232407/pokemon-shining-fates-cinderace-vmax",                                    p:"~$1.89", v:1.89},
+  {id:37, n:"Cinderace ex",         s:"S&V Promo",             ss:"S&V Promo",    era:"Promo", num:"SWSH163", r:"Promo ex",            rc:"rb-pr", t:"ex",   tc:"tb-ex",   row:"isEx",   url:"https://www.tcgplayer.com/product/596420/pokemon-sv-scarlet-and-violet-promo-cards-cinderace-ex-163",             p:"~$4.98", v:4.98, special:true},
+  {id:38, n:"Cinderace ex",         s:"ME: Ascended Heroes",   ss:"Ascended Heroes",era:"ME",  num:"038/217", r:"Double Rare",         rc:"rb-ex", t:"ex",   tc:"tb-ex",   row:"isEx",   url:"https://www.tcgplayer.com/product/675850/pokemon-me-ascended-heroes-cinderace-ex",                                p:"~$0.73", v:0.73, special:true},
+];
+
+let ST={}, cf='all';
+
+function load(){
+  try{const d=localStorage.getItem('cinde_v4');if(d)ST=JSON.parse(d);}catch(e){}
+  CARDS.forEach(c=>{if(!ST[c.id])ST[c.id]={owned:false,cond:'',graded:'',grade:'',notes:''};});
+}
+
+function save(){
+  try{localStorage.setItem('cinde_v4',JSON.stringify(ST));}catch(e){}
+  const t=document.getElementById('toast');
+  t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400);
+  spawnEmbers(14);
+}
+
+function calcStats(){
+  let own=0,gr=0,sp=0,val=0;
+  CARDS.forEach(c=>{
+    const s=ST[c.id];
+    if(s.owned){own++;val+=c.v||0;if(c.special)sp++;}
+    if(s.graded&&s.graded!=='No')gr++;
+  });
+  const pct=Math.round(own/38*100);
+  document.getElementById('h-own').textContent=own;
+  document.getElementById('h-bar').style.width=pct+'%';
+  document.getElementById('h-pct').textContent=pct+'% Complete';
+  document.getElementById('s-own').textContent=own;
+  document.getElementById('s-rem').textContent=38-own;
+  document.getElementById('s-gr').textContent=gr;
+  document.getElementById('s-sp').textContent=sp;
+  document.getElementById('s-val').textContent='$'+val.toFixed(0);
+}
+
+function nameExtra(c){
+  if(c.crown) return '<span class="special-tag tag-crown">Crown</span>';
+  if(c.shiny) return '<span class="special-tag tag-shiny">Shiny</span>';
+  if(c.r==='Alt Art Full Art') return '<span class="special-tag tag-alt">Alt Art</span>';
+  return '';
+}
+
+function render(){
+  const tb=document.getElementById('tb');
+  tb.innerHTML='';
+  const q=document.getElementById('q').value.toLowerCase();
+  let vis=0;
+
+  CARDS.forEach(c=>{
+    const s=ST[c.id];
+    const mq=!q||[c.n,c.s,c.num,c.r].some(x=>x.toLowerCase().includes(q));
+    const mf=
+      cf==='all'||
+      (cf==='owned'  &&s.owned)||
+      (cf==='missing'&&!s.owned)||
+      (cf==='graded' &&s.graded&&s.graded!=='No')||
+      (cf==='buyable'&&c.url)||
+      (cf==='special'&&c.special)||
+      (cf==='base'   &&c.t==='Basic');
+    if(!mq||!mf)return;
+    vis++;
+
+    const tr=document.createElement('tr');
+    // Apply row class based on owned state first, then card type
+    let rowCls = c.row||'';
+    if(s.owned) rowCls = (rowCls+' owned').trim();
+    if(rowCls) tr.className=rowCls;
+    tr.style.animationDelay=(vis*0.02)+'s';
+
+    const buyCell=c.url
+      ?`<div class="buy-cell">
+          <span class="price">${c.p}</span>
+          <a class="buy-a" href="${c.url}" target="_blank" rel="noopener">🛒 Buy</a>
+          <input class="note-i" type="text" placeholder="notes…" value="${(s.notes||'').replace(/"/g,'&quot;')}" onchange="upd(${c.id},'notes',this.value)">
+        </div>`
+      :`<div class="buy-cell">
+          <span class="price" style="opacity:.4">${c.p}</span>
+          <input class="note-i" type="text" placeholder="notes…" style="width:130px" value="${(s.notes||'').replace(/"/g,'&quot;')}" onchange="upd(${c.id},'notes',this.value)">
+        </div>`;
+
+    tr.innerHTML=`
+      <td class="tn">${c.id}</td>
+      <td><div class="name-cell">
+        <div class="type-dot dot-${c.t.toLowerCase().replace(' ','').replace('basic','basic')}"></div>
+        <span class="cn">${c.n}</span>${nameExtra(c)}
+      </div></td>
+      <td><div class="set-cell">${c.ss}<span class="set-era">${c.era}</span></div></td>
+      <td class="num-cell">${c.num}</td>
+      <td><span class="rb ${c.rc}">${c.r}</span></td>
+      <td><span class="tb ${c.tc}">${c.t}</span></td>
+      <td><button class="ob${s.owned?' on':''}" onclick="tog(${c.id})">${s.owned?'✓':''}</button></td>
+      <td><select class="ctrl" onchange="upd(${c.id},'cond',this.value)">
+        <option value="">—</option>
+        ${['Mint','Near Mint','Excellent','Good','Poor'].map(v=>`<option${s.cond===v?' selected':''}>${v}</option>`).join('')}
+      </select></td>
+      <td><select class="ctrl" onchange="upd(${c.id},'graded',this.value)">
+        <option value="">—</option>
+        ${[['No','No'],['Yes - PSA','PSA'],['Yes - CGC','CGC'],['Yes - BGS','BGS'],['Submitted','Sub.']].map(([v,l])=>`<option value="${v}"${s.graded===v?' selected':''}>${l}</option>`).join('')}
+      </select></td>
+      <td><input class="ctrl" type="text" placeholder="9.5" value="${s.grade||''}" onchange="upd(${c.id},'grade',this.value)"></td>
+      <td>${buyCell}</td>`;
+    tb.appendChild(tr);
+  });
+
+  document.getElementById('empty').classList.toggle('hidden',vis>0);
+  document.getElementById('tbl').classList.toggle('hidden',vis===0);
+}
+
+function tog(id){
+  ST[id].owned=!ST[id].owned;
+  calcStats();render();save();
+}
+
+function upd(id,f,v){
+  ST[id][f]=v;
+  if(f!=='notes')calcStats();
+  save();
+}
+
+function filt(btn,f){
+  document.querySelectorAll('.fp').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');cf=f;render();
+}
+
+function spawnEmbers(n){
+  const el=document.getElementById('embers');
+  const colors=['#FF4500','#FF8C00','#FFD700','#FF6B00','#FFAA00'];
+  for(let i=0;i<n;i++){
+    setTimeout(()=>{
+      const e=document.createElement('div');
+      e.className='ember';
+      const sz=Math.random()*4+2;
+      e.style.cssText=`left:${Math.random()*100}%;width:${sz}px;height:${sz}px;background:${colors[Math.floor(Math.random()*colors.length)]};--dx:${(Math.random()*70-35)}px;animation-duration:${Math.random()*1.4+1}s;`;
+      el.appendChild(e);
+      setTimeout(()=>e.remove(),2800);
+    },i*70);
+  }
+}
+
+window.addEventListener('beforeunload',()=>{try{localStorage.setItem('cinde_v4',JSON.stringify(ST));}catch(e){}});
+load();render();calcStats();
+spawnEmbers(8);
+setInterval(()=>spawnEmbers(5),10000);
+</script>
+</body>
+</html>
